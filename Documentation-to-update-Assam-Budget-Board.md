@@ -92,8 +92,7 @@ Budget Expenditure and Receipts data is received from Assam Finance Department a
    "context": {}}
     ]
 }
-```
-(need to sit with Manjunath to add points on grouping csv files and renaming them)
+````
     3. Output data is then uploaded on CKAN (need to put link of script)(Will be integrating this with pipeline soon)
     4. List of Grant names and their urls is created in two different files and hosted on server to run the script for creating multiple grant pages. Following are file names and examples:
        * (page_titles)[https://github.com/CivicDataLab/assam-state-budget-board/blob/develop-1.0/assam_budget_board/static/page_titles]
