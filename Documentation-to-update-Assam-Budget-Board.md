@@ -52,8 +52,8 @@ Budget Expenditure and Receipts data is received from Assam Finance Department a
 4) Expenditure (All Grants):
      1. Data is prepared by main budget expenditure file given by Assam Finance Department and uploaded on Open Budget India
      2. The consolidated data is broken into individual grant files after applying several transformations. This is done using data pipeline API request. [Github code link](https://github.com/CivicDataLab/opub-generic-pipeline/tree/assam_dashboard_pipeline)
-     ```
-     {
+```     
+{
  "pipeline_name": "pipe14",
  "data_url": "https://docs.google.com/spreadsheets/d/1z52IRRcn3Q6AFdVATi0WaLpF8MoxopqU/export?format=csv",
   "transformers_list" : [{"name": "split_column",
@@ -92,7 +92,7 @@ Budget Expenditure and Receipts data is received from Assam Finance Department a
    "context": {}}
     ]
 }
-     ```
+```
 (need to sit with Manjunath to add points on grouping csv files and renaming them)
     3. Output data is then uploaded on CKAN (need to put link of script)(Will be integrating this with pipeline soon)
     4. List of Grant names and their urls is created in two different files and hosted on server to run the script for creating multiple grant pages. Following are file names and examples:
