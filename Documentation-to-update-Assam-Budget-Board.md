@@ -128,6 +128,6 @@ Budget Expenditure and Receipts data is received from Assam Finance Department a
        > Need to add code for publishing each page using script only (enhancement feature)
 * Receipts:
     1) Visualisation: Data is updated on Open Budgets India. [Example](https://openbudgetsindia.org/dataset/assam-budget-2023-24-revenue-receipts)
-    2) Link is then updated on the plugin.
+    2) Link of recent data is updated on the platform in CMS PLUGIN *Receipts*
           
        
