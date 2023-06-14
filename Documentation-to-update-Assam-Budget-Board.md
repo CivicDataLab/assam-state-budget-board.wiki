@@ -51,7 +51,7 @@ Budget Expenditure and Receipts data is received from Assam Finance Department a
 
 4) Expenditure (All Grants):
      1. Data is prepared by main budget expenditure file given by Assam Finance Department and uploaded on Open Budget India
-     2. The consolidated data is broken into individual grant files after applying several transformations. This is done using data pipeline API request. [Github code link](https://github.com/CivicDataLab/opub-generic-pipeline/tree/assam_dashboard_pipeline)
+     2. The consolidated data is broken into individual grant files after applying several transformations. All these files are then uploaded to CKAN. This is done using data pipeline API request. [Github code link](https://github.com/CivicDataLab/opub-generic-pipeline/tree/assam_dashboard_pipeline)
 ```     
 {
  "pipeline_name": "pipe14",
@@ -93,13 +93,12 @@ Budget Expenditure and Receipts data is received from Assam Finance Department a
     ]
 }
 ````
-    3. Output data is then uploaded on CKAN (need to put link of script)(Will be integrating this with pipeline soon)
-    4. List of Grant names and their urls is created in two different files and hosted on server to run the script for creating multiple grant pages. Following are file names and examples:
+    3. List of Grant names and their urls is created in two different files and hosted on server to run the script for creating multiple grant pages. Following are file names and examples:
        * (page_titles)[https://github.com/CivicDataLab/assam-state-budget-board/blob/develop-1.0/assam_budget_board/static/page_titles]
        * (urls.txt)[https://github.com/CivicDataLab/assam-state-budget-board/blob/develop-1.0/assam_budget_board/static/urls.txt]
        * Script used: https://github.com/CivicDataLab/scripts-repo/commit/db379824a82c221c774212b158c4006b065d90a7
        * Path to upload these two files on server: _assam_budget_board/static_
-    5. Using ```python manage.py shell``` following script is run:
+    4. Using ```python manage.py shell``` following script is run:
        ```
        from cms import api
        from cms.models import Page
@@ -125,6 +124,7 @@ Budget Expenditure and Receipts data is received from Assam Finance Department a
                api.add_plugin(placeholder,'ExpenditureGrantPlugin', language = 'en', position = 'first-sibling', **{'url': url[i]})
        run()
        ```
+Note: The steps 3 and 4 mentioned above are not part of the pipeline currently as the code needs to be run on the CMS server itself by getting into django-shell. These two steps are manual as of now. 
        > Need to add code for publishing each page using script only (enhancement feature)
 * Receipts:
     1) Visualisation: Data is updated on Open Budgets India. [Example](https://openbudgetsindia.org/dataset/assam-budget-2023-24-revenue-receipts)
