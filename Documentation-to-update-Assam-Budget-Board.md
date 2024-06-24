@@ -1,5 +1,3 @@
-Welcome to the assam-state-budget-board wiki!
-
 ### Documentation to update Assam Budget Board:
 #### Frameworks:
 1) Django CMS for both backend and frontend 
